@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>4S店维修服务管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-item active" data-page="dashboard">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-text">首页</div>
+            </div>
+            <div class="nav-item" data-page="vehicle">
+                <div class="nav-icon">🚗</div>
+                <div class="nav-text">车辆档案</div>
+            </div>
+            <div class="nav-item" data-page="reception">
+                <div class="nav-icon">📋</div>
+                <div class="nav-text">维修接待</div>
+            </div>
+            <div class="nav-item" data-page="parts">
+                <div class="nav-icon">🔧</div>
+                <div class="nav-text">配件管理</div>
+            </div>
+            <div class="nav-item" data-page="construction">
+                <div class="nav-icon">👨‍🔧</div>
+                <div class="nav-text">维修施工</div>
+            </div>
+        </nav>
+
+        <!-- 页面内容区域 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <div id="page-dashboard" class="page active">
+                <header class="page-header">
+                    <h1>4S店维修服务管理系统</h1>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" data-page="vehicle">
+                        <div class="card-icon">🚗</div>
+                        <div class="card-title">车辆档案</div>
+                        <div class="card-desc">车主信息、车型VIN、维修历史</div>
+                    </div>
+                    <div class="dashboard-card" data-page="reception">
+                        <div class="card-icon">📋</div>
+                        <div class="card-title">维修接待</div>
+                        <div class="card-desc">新建工单、故障描述、派工</div>
+                    </div>
+                    <div class="dashboard-card" data-page="parts">
+                        <div class="card-icon">🔧</div>
+                        <div class="card-title">配件管理</div>
+                        <div class="card-desc">库存查询、领用出库、配件报价</div>
+                    </div>
+                    <div class="dashboard-card" data-page="construction">
+                        <div class="card-icon">👨‍🔧</div>
+                        <div class="card-title">维修施工</div>
+                        <div class="card-desc">技师接单、工时记录、完工确认</div>
+                    </div>
+                    <div class="dashboard-card" data-page="quality">
+                        <div class="card-icon">✅</div>
+                        <div class="card-title">质检交车</div>
+                        <div class="card-desc">质检项目清单、交车确认</div>
+                    </div>
+                    <div class="dashboard-card" data-page="settlement">
+                        <div class="card-icon">💳</div>
+                        <div class="card-title">结算收费</div>
+                        <div class="card-desc">工时费+配件费汇总、开票</div>
+                    </div>
+                    <div class="dashboard-card" data-page="survey">
+                        <div class="card-icon">📝</div>
+                        <div class="card-title">客户回访</div>
+                        <div class="card-desc">满意度问卷、服务评分</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 车辆档案页面 -->
+            <div id="page-vehicle" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>车辆档案</h1>
+                    <button class="add-btn" id="add-vehicle-btn">+</button>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="vehicle-search" placeholder="搜索车牌号/VIN码">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="vehicle-list" class="list-container">
+                    <!-- 车辆列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 维修接待页面 -->
+            <div id="page-reception" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>维修接待</h1>
+                    <button class="add-btn" id="add-reception-btn">+</button>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="reception-search" placeholder="搜索工单编号">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="reception-list" class="list-container">
+                    <!-- 工单列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 配件管理页面 -->
+            <div id="page-parts" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>配件管理</h1>
+                    <button class="add-btn" id="add-part-btn">+</button>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="part-search" placeholder="搜索配件名称">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="parts-list" class="list-container">
+                    <!-- 配件列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 维修施工页面 -->
+            <div id="page-construction" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>维修施工</h1>
+                    <button class="tech-btn" onclick="App.selectTechnician()">选择技师</button>
+                </header>
+                <div class="tech-info" id="tech-info">
+                    未选择技师
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="construction-search" placeholder="搜索工单编号">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="construction-list" class="list-container">
+                    <!-- 施工列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 质检交车页面 -->
+            <div id="page-quality" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>质检交车</h1>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="quality-search" placeholder="搜索工单编号">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="quality-list" class="list-container">
+                    <!-- 质检列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 结算收费页面 -->
+            <div id="page-settlement" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>结算收费</h1>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="settlement-search" placeholder="搜索工单编号">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="settlement-list" class="list-container">
+                    <!-- 结算列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 客户回访页面 -->
+            <div id="page-survey" class="page">
+                <header class="page-header">
+                    <button class="back-btn">←</button>
+                    <h1>客户回访</h1>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="survey-search" placeholder="搜索工单编号">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div id="survey-list" class="list-container">
+                    <!-- 回访列表将通过JS动态生成 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 模态框容器 -->
+    <div id="modal-container" class="modal-container">
+        <!-- 模态框内容将通过JS动态生成 -->
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
